@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026马年春节定制海报</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景装饰元素 -->
+    <div class="floating-lanterns">
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+    </div>
+
+    <div class="fireworks">
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+    </div>
+
+    <div class="twinkling-stars">
+        <div class="star">✨</div>
+        <div class="star">✨</div>
+        <div class="star">✨</div>
+        <div class="star">✨</div>
+        <div class="star">✨</div>
+        <div class="star">✨</div>
+    </div>
+
+    <div class="pulse-ring"></div>
+    <div class="pulse-ring"></div>
+
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+
+    <div class="glow-border"></div>
+    <!-- 首页：风格选择 -->
+    <div id="homePage" class="page active">
+        <div class="header">
+            <h1>🐴 2026马年春节定制海报</h1>
+            <p class="subtitle">选择你喜欢的风格，上传照片生成专属海报</p>
+        </div>
+        
+        <div class="style-grid">
+            <div class="style-card" data-style="redgold">
+                <div class="style-preview redgold"></div>
+                <h3>传统红金</h3>
+                <p>经典春节氛围</p>
+            </div>
+            
+            <div class="style-card" data-style="papercut">
+                <div class="style-preview papercut"></div>
+                <h3>剪纸风格</h3>
+                <p>传统工艺之美</p>
+            </div>
+            
+            <div class="style-card" data-style="couplet">
+                <div class="style-preview couplet"></div>
+                <h3>对联风格</h3>
+                <p>文化传承</p>
+            </div>
+            
+            <div class="style-card" data-style="military">
+                <div class="style-preview military"></div>
+                <h3>军营风格</h3>
+                <p>军旅春节</p>
+            </div>
+            
+            <div class="style-card" data-style="lantern">
+                <div class="style-preview lantern"></div>
+                <h3>灯笼风格</h3>
+                <p>灯火辉煌</p>
+            </div>
+            
+            <div class="style-card" data-style="redpacket">
+                <div class="style-preview redpacket"></div>
+                <h3>红包风格</h3>
+                <p>喜庆好运</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 上传和编辑页面 -->
+    <div id="editorPage" class="page">
+        <div class="header">
+            <h2 id="currentStyleTitle">传统红金风格</h2>
+            <button class="back-btn" onclick="goHome()">← 返回选择</button>
+        </div>
+        
+        <div class="editor-container">
+            <div class="canvas-wrapper">
+                <canvas id="posterCanvas"></canvas>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <h3>上传照片</h3>
+                    <input type="file" id="photoUpload" accept="image/*" onchange="handlePhotoUpload(event)">
+                    <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                        <span>📷 选择照片</span>
+                    </button>
+                </div>
+                
+                <div class="control-group">
+                    <h3>调整照片</h3>
+                    <div class="slider-group">
+                        <label>缩放</label>
+                        <input type="range" id="scaleSlider" min="50" max="200" value="100" oninput="updatePhotoTransform()">
+                        <span id="scaleValue">100%</span>
+                    </div>
+                    
+                    <div class="slider-group">
+                        <label>旋转</label>
+                        <input type="range" id="rotateSlider" min="-180" max="180" value="0" oninput="updatePhotoTransform()">
+                        <span id="rotateValue">0°</span>
+                    </div>
+                    
+                    <div class="position-controls">
+                        <button onclick="movePhoto('up')">↑</button>
+                        <div class="horizontal-controls">
+                            <button onclick="movePhoto('left')">←</button>
+                            <button onclick="movePhoto('right')">→</button>
+                        </div>
+                        <button onclick="movePhoto('down')">↓</button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="generate-btn" onclick="generatePoster()">
+                        <span>✨ 生成海报</span>
+                    </button>
+                    <button class="download-btn" onclick="downloadPoster()" style="display:none;">
+                        <span>📥 下载海报</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 预览页面 -->
+    <div id="previewPage" class="page">
+        <div class="header">
+            <h2>海报预览</h2>
+            <button class="back-btn" onclick="backToEditor()">← 返回编辑</button>
+        </div>
+        
+        <div class="preview-container">
+            <img id="previewImage" alt="海报预览">
+            
+            <div class="preview-actions">
+                <button class="download-btn-large" onclick="downloadPoster()">
+                    <span>📥 下载到手机</span>
+                </button>
+                <button class="edit-btn" onclick="backToEditor()">
+                    <span>✏️ 继续编辑</span>
+                </button>
+                <button class="new-btn" onclick="startNew()">
+                    <span>🔄 制作新海报</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loadingMask" class="loading-mask" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p>正在生成海报...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
